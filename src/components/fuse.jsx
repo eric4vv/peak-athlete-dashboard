@@ -137,7 +137,7 @@ const FuseDeckOverview = () => {
 
   useFuseEffect(() => {
     let alive = true;
-    if (demo.on || !window.PA_FUSE) { setState({ status: 'hidden', deck: null, names: {} }); return; }
+    if (!window.PA_FUSE) { setState({ status: 'hidden', deck: null, names: {} }); return; }
     (async () => {
       const allowed = await window.PA_FUSE.checkAccess();
       if (!alive) return;
@@ -154,7 +154,7 @@ const FuseDeckOverview = () => {
         setState({ status: keep ? 'empty' : 'hidden', deck: null, names: {} });
         return;
       }
-      setState({ status: 'ready', deck: r.readout, names: r.names || {} });
+      setState({ status: 'ready', deck: r.readout, names: r.names || {}, demo: !!r.demo });
       const first = groups.slice().sort((a, b) => (b.athletes || 0) - (a.athletes || 0))[0];
       setGender(first.sex);
       setStroke(first.stroke);
@@ -302,11 +302,11 @@ const FuseDeckOverview = () => {
       )}
 
       {/* Useful / not right. One tap, no form. Not in an admin preview: a rating belongs to the real reader. */}
-      {preview ? (
+      {(preview || state.demo) ? (
         <div style={{
           marginTop: 16, paddingTop: 12, borderTop: '1px solid var(--line-soft)',
           color: 'var(--tx-lo)', font: '500 12px var(--font-ui)',
-        }}>{t('fuse.preview.note')}</div>
+        }}>{t(state.demo && !preview ? 'fuse.demo.note' : 'fuse.preview.note')}</div>
       ) : (
       <div style={{
         display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap',
@@ -399,7 +399,7 @@ const FuseAthleteCard = ({ viewingUuid }) => {
   useFuseEffect(() => {
     let alive = true;
     const hide = () => setState({ status: 'hidden', starts: [], mode: 'own', code: null });
-    if (demo.on || !window.PA_FUSE) { hide(); return; }
+    if (!window.PA_FUSE) { hide(); return; }
     setRated(null);
     (async () => {
       const allowed = await window.PA_FUSE.checkAccess();
@@ -418,7 +418,7 @@ const FuseAthleteCard = ({ viewingUuid }) => {
       const starts = (r?.ok ? (r.readout?.starts || []).filter(s => s && s.progress) : [])
         .sort((a, b) => FUSE_STROKES.indexOf(a.stroke) - FUSE_STROKES.indexOf(b.stroke));   // same order as the coach card
       if (!starts.length) { hide(); return; }      // no starts measured yet: the card stays out of the way
-      setState({ status: 'ready', starts, mode, code });
+      setState({ status: 'ready', starts, mode, code, demo: !!r.demo });
       setStroke(starts[0].stroke);
     })();
     return () => { alive = false; };
@@ -617,7 +617,9 @@ const FuseAthleteCard = ({ viewingUuid }) => {
         display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap',
         paddingTop: 12, borderTop: '1px solid var(--line-soft)',
       }}>
-        {state.mode === 'preview' ? (
+        {state.demo ? (
+          <span style={{ color: 'var(--tx-lo)', font: '500 12px var(--font-ui)' }}>{t('fuse.demo.note')}</span>
+        ) : state.mode === 'preview' ? (
           <span style={{ color: 'var(--tx-lo)', font: '500 12px var(--font-ui)' }}>{t('fuse.athlete.previewNote')}</span>
         ) : rated === 'done' ? (
           <span style={{ color: 'var(--tx-lo)', font: '500 12px var(--font-ui)' }}>{t('fuse.rate.thanks')}</span>
@@ -662,11 +664,13 @@ const FUSE_SESSION_SHOWN = 3;
 //   where in the start ("from 5 to 10 m")            full-strength
 //   behind / slower                                  amber      ahead / quicker / the fastest      lime
 // the same colors the strip uses for time lost and time gained. Whole numbers ("15 m") are left alone.
+// v04.10 (Eric, 2026-12-04: key words must stand out in the chat too): the measured thing ("breakout",
+// "first kick") and its direction ("earlier", "flatter") are full-strength; "loses" / "gains" take the colors.
 const FUSE_KEY = new RegExp([
-  /(\d+\.\d+ (?:s after entry|kicks per second|degrees|m\/s|s|m)\b|(?<=against )\d+\.\d+)/,
-  /(\b(?:on the block|in the air|in the water|in the pullout|from (?:the )?entry to 5 m|from 5 to 10 m|from 10 to 15 m)\b)/,
-  /(\b(?:behind|slower)\b)/,
-  /(\b(?:ahead|quicker|[Tt]he fastest|among the fastest|among the quickest)\b)/,
+  /(\d+\.\d+ (?:s after entry|kicks per second|degrees|m\/s|s|m)\b|(?<=against )\d+\.\d+|\d+\.\d+(?= last session))/,
+  /(\b(?:on the block|in the air|in the water|in the pullout|from (?:the )?entry to 5 m|from 5 to 10 m|from 10 to 15 m|breakout|first kick|take-?off angle|entry angle|kick rate|level|earlier|later|flatter|steeper|deeper|shallower)\b)/,
+  /(\b(?:behind|slower|slowest|loses|losing|lost)\b)/,
+  /(\b(?:ahead|quicker|quickest|fastest|faster(?= than)|gains|gaining|gained)\b)/,
 ].map(r => r.source).join('|'), 'g');
 const FUSE_KEY_STYLE = [
   { color: 'var(--tx-hi)', fontWeight: 700, whiteSpace: 'nowrap' },
@@ -874,7 +878,7 @@ const FuseSessionLine = ({ trial, trials, viewingUuid, onPick }) => {
   useFuseEffect(() => {
     let alive = true;
     setStarts([]);
-    if (demo.on || !window.PA_FUSE) return;
+    if (!window.PA_FUSE) return;
     (async () => {
       const allowed = await window.PA_FUSE.checkAccess();
       if (!alive || !allowed) return;

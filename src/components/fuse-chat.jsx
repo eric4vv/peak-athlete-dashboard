@@ -184,7 +184,8 @@ const FuseChatDrawer = ({ role, viewingUuid, onClose, thread, setThread }) => {
           {state.status === 'empty' && <div style={{ color: 'var(--tx-md)', font: '500 13px var(--font-ui)', lineHeight: 1.5 }}>{t('fuse.chat.empty')}</div>}
           {state.status === 'ready' && thread.length === 0 && (
             <div style={{ color: 'var(--tx-md)', font: '500 13px var(--font-ui)', lineHeight: 1.55 }}>
-              {t(free ? 'fuse.chat.introFree' : state.team ? 'fuse.chat.introTeam' : 'fuse.chat.intro')}
+              {t(free ? 'fuse.chat.introFree' : (typed && !typed.available) ? 'fuse.chat.introDemo'
+                : state.team ? 'fuse.chat.introTeam' : 'fuse.chat.intro')}
             </div>
           )}
           {thread.map((m, i) => (
@@ -281,7 +282,8 @@ const FuseChatDrawer = ({ role, viewingUuid, onClose, thread, setThread }) => {
               </form>
             ) : (
               <div style={{ color: 'var(--tx-md)', font: '500 12px var(--font-ui)', lineHeight: 1.5 }}>
-                {typed && typed.available && !typed.left ? t('fuse.chat.usedUp', { day: fuseChatDay(usage.resets) }) : t('fuse.chat.off')}
+                {typed && !typed.available ? t('fuse.chat.demoTyped')
+                  : typed && typed.available && !typed.left ? t('fuse.chat.usedUp', { day: fuseChatDay(usage.resets) }) : t('fuse.chat.off')}
               </div>
             )}
           </div>
@@ -310,7 +312,7 @@ const FuseFab = ({ role, viewingUuid, authUserId, fallback }) => {
   }, [authUserId]);
 
   // A different page subject is a different conversation.
-  useFuseChatEffect(() => { setThread([]); }, [viewingUuid, authUserId, role]);
+  useFuseChatEffect(() => { setThread([]); }, [viewingUuid, authUserId, role, demo.on]);
 
   useFuseChatEffect(() => {
     const h = () => setOpen(true);
@@ -319,7 +321,7 @@ const FuseFab = ({ role, viewingUuid, authUserId, fallback }) => {
   }, []);
 
   if (access === null) return null;
-  if (!access || demo.on) return fallback || null;
+  if (!access) return fallback || null;
 
   return (
     <React.Fragment>

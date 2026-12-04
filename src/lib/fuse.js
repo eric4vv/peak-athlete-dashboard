@@ -60,6 +60,8 @@
     return allowed;
   }
 
+  function demoOn() { return !!(window.PA_DEMO && window.PA_DEMO.isOn && window.PA_DEMO.isOn()); }
+
   async function call(body) {
     const s = await session();
     const token = s?.access_token;
@@ -71,7 +73,9 @@
           'Content-Type':  'application/json',
           'Authorization': 'Bearer ' + token,
         },
-        body: JSON.stringify(body),
+        // "Preview with the demo team": the server answers as the demo team's coach (v04.10). An admin
+        // preview ("as") says who it is for itself and is left alone.
+        body: JSON.stringify(demoOn() && !body.as ? { ...body, demo: true } : body),
       });
       let data = null;
       try { data = await res.json(); } catch (_) {}
@@ -129,7 +133,7 @@
     const s = await session();
     const userId = s?.user?.id || null;
     if (_athlete.user !== userId) _athlete = { user: userId, at: {} };
-    const key = (code || 'own') + (code && opts.preview ? ':preview' : '');
+    const key = (demoOn() ? 'demo:' : '') + (code || 'own') + (code && opts.preview ? ':preview' : '');
     const hit = _athlete.at[key];
     if (hit && Date.now() - hit.when < ATHLETE_TTL_MS) return hit.data;
     const data = await call(body);

@@ -987,6 +987,8 @@
       "intro":           "Tap a question, or type your own. Fuse answers from the measured starts only.",
       "introTeam":       "Tap a question, or type your own about the team or one athlete.",
       "introFree":       "Tap a question to see what Fuse found. Free accounts get 2 answers a week.",
+      "introDemo":       "Tap a question to see what Fuse found for the demo team.",
+      "demoTyped":       "With Pro you can also type your own questions about your own athletes.",
       "placeholder":     "Ask about your start",
       "placeholderTeam": "Ask about the team",
       "send":            "Ask",
@@ -1009,6 +1011,7 @@
     },
     "gender": { "male": "Men", "female": "Women" },
     "stroke": { "freestyle": "Free", "backstroke": "Back", "breaststroke": "Breast", "butterfly": "Fly" },
+    "demo": { "note": "This is the demo team. The athletes are fictional." },
     "rate": {
       "ask":      "Was this useful?",
       "useful":   "Useful",

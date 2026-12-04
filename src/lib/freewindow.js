@@ -38,17 +38,28 @@
         // free_window() is the single source of truth: it returns enabled=true
         // for everyone once the switch is on, or only for listed test users
         // while it is off (staged testing).
-        const [{ data: w }, { data: fh }, { data: cfg }] = await Promise.all([
+        const [wRes, fhFirst, { data: cfg }] = await Promise.all([
           c.rpc('free_window'),
           c.rpc('has_full_history'),
           c.from('lab_settings').select('value').eq('key', 'free_window').maybeSingle(),
         ]);
+        // v04.05 — the viewer counts as Free only on a clear `false` from the
+        // server. No clear answer (failed call, odd payload) gets one retry;
+        // still unclear = the rule's UI stays off for this visit (no pop-up,
+        // no badges, no locked strip), so a Pro account is never shown Free
+        // messaging by a dropped request. The server keeps enforcing the rule.
+        const clear = (r) => !!r && !r.error && typeof r.data === 'boolean';
+        let fhRes = fhFirst;
+        if (!clear(fhRes)) { try { fhRes = await c.rpc('has_full_history'); } catch (_) { fhRes = null; } }
+        const fhKnown = clear(fhRes);
+        const w = wRes && !wRes.error ? wRes.data : null;
+        const fh = fhKnown ? fhRes.data : null;
         // free_video (default true): Free accounts play trial video inside the
         // window. Set it to false in lab_settings to return video to Pro-only
         // without a release.
         next.freeVideo = !(cfg && cfg.value && cfg.value.free_video === false);
         const v = (Array.isArray(w) ? w[0] : w) || {};
-        next.enabled = !!v.enabled;
+        next.enabled = !!v.enabled && fhKnown;
         next.days = Number(v.days) || 30;
         next.launchAt = v.launch_at ? new Date(v.launch_at) : null;
         next.fullHistory = fh === true;
@@ -138,5 +149,5 @@
   }
 
   window.PA_FREEWINDOW = { load, invalidate, useFreeWindow, expiresAt, daysLeft, badgeText, useAnnouncement, markAnnounced };
-  try { console.log('[PA_FREEWINDOW] loaded (v04.04)'); } catch (_) {}
+  try { console.log('[PA_FREEWINDOW] loaded (v04.05)'); } catch (_) {}
 })();

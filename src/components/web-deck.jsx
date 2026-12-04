@@ -1476,6 +1476,10 @@ const AthleteDeck = ({ profile, fallbackEmail, authUserId, adminAthleteUuid }) =
         <HeadlineStory {...headlineProps}/>
       )}
 
+      {/* v04.07: Fuse summary of the athlete's start. Soft launch: renders nothing
+          unless the account is on the fuse_access list. The top card is untouched. */}
+      {window.FuseAthleteCard && <window.FuseAthleteCard viewingUuid={adminAthleteUuid || null}/>}
+
       {/* v00.60: 3 modality summary cards — Starts / Turns /
           Races. Each shows headline metric + spark + delta vs
           30 d avg. Mirrors the design-reference FocusCards. */}
@@ -3433,6 +3437,10 @@ const CoachDeck = ({ profile, onPickAthlete, teamPendingCount, onNavigateTeam })
       {/* Summary KPI rail — 4 tiles. Always renders so the layout
           is stable; loading just shows zeros until aggregation completes. */}
       <CoachSquadKPIs totals={totals} rosterSize={rosterSize}/>
+
+      {/* v04.06: Fuse overview of the team's starts. Soft launch: renders
+          nothing unless the account is on the fuse_access list. */}
+      {teamUuid && window.FuseDeckOverview && <window.FuseDeckOverview/>}
 
       {/* v00.65: Squad Focus — coachable team-wide signal.
           Surfaces the modality with the most athletes slipping

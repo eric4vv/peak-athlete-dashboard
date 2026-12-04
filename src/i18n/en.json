@@ -910,5 +910,111 @@
     "couldNotDelete":         "Could not delete: ",
     "couldNotCreate":         "Could not create: ",
     "couldNotUpdate":         "Could not update: "
+  },
+  "fuse": {
+    "deck": {
+      "eyebrow":      "FUSE · TEAM STARTS",
+      "title":        "{group}",
+      "lastSession":  "LAST SESSION {date}",
+      "athleteOne":   "1 athlete",
+      "athleteMany":  "{n} athletes",
+      "worthTesting": "WORTH TESTING NEXT SESSION",
+      "empty":        "Nothing to show yet. This fills in after your team's next start session."
+    },
+    "strip": {
+      "between":    "on average between {who}",
+      "biggest":    "The biggest gap is {where}.",
+      "gainedNote": "Green: the slower athletes are quicker there.",
+      "level":      "level",
+      "where": { "Block": "on the block", "Air": "in the air", "To 5 m": "from entry to 5 m", "5 to 10 m": "from 5 to 10 m", "10 to 15 m": "from 10 to 15 m", "Water": "in the water" },
+      "seg": { "Block": "Block", "Air": "Air", "To 5 m": "To 5 m", "5 to 10 m": "5 to 10 m", "10 to 15 m": "10 to 15 m", "Water": "Water" }
+    },
+    "athlete": {
+      "eyebrow":       "FUSE · YOUR START",
+      "eyebrowCoach":  "FUSE · START",
+      "vsLast":        "{date} · VS LAST SESSION",
+      "firstSession":  "{date} · FIRST SESSION",
+      "level":         "Level",
+      "to15":          "to 15 m, {stroke}",
+      "timeNow":       "{time} s to 15 m, {stroke}",
+      "moreDifferent": "See what was different",
+      "moreCompare":   "Compare with {who}",
+      "moreAbout":     "More about this start",
+      "previewNote":   "Admin view: what this athlete sees.",
+      "openSession":   "See this session start by start"
+    },
+    "session": {
+      "eyebrow":   "FUSE · SESSION",
+      "metaOne":   "{date} · 1 START",
+      "metaMany":  "{date} · {n} STARTS",
+      "start":     "Start {n}",
+      "fastest":   "fastest",
+      "viewing":   "viewing",
+      "showAll":   "Show all {n} starts",
+      "open":      "See the session",
+      "faster":    "AGAINST FASTER SWIMMERS",
+      "band":      "FUSE · THIS SESSION, START BY START",
+      "bandTest":  "Worth testing next session: {what}",
+      "close":     "Close",
+      "tapHint":   "Tap a start to open it."
+    },
+    "locked": {
+      "tag":        "PRO",
+      "intro":      "Fuse looked at where that time went, and found more:",
+      "introFirst": "Fuse looked at this start, and found more:",
+      "faster":     "How you compare with faster swimmers",
+      "testOne":    "1 thing worth testing next session",
+      "testMany":   "{n} things worth testing next session",
+      "session":    "Your {n} starts this session, compared one by one",
+      "unlock":     "Unlock with Pro",
+      "bandEyebrow":  "FUSE · PRO",
+      "bandSession":  "Fuse compared your {n} starts this session, one by one.",
+      "bandTestOne":  "Fuse found 1 thing worth testing in your {stroke} start.",
+      "bandTestMany": "Fuse found {n} things worth testing in your {stroke} start.",
+      "bandFaster":   "Fuse compared your {stroke} start with faster swimmers.",
+      "ask":        "Ask Fuse a question"
+    },
+    "chat": {
+      "button":          "Ask Fuse",
+      "toggle":          "Open Fuse",
+      "aboutYou":        "YOUR STARTS",
+      "aboutAthlete":    "THIS ATHLETE'S STARTS",
+      "aboutTeam":       "YOUR TEAM'S STARTS",
+      "meter":           "{pct}% of this week's questions used. Resets {day}.",
+      "loading":         "Loading...",
+      "thinking":        "Fuse is reading the data...",
+      "empty":           "Nothing to ask about yet. This fills in after the next start session.",
+      "intro":           "Tap a question, or type your own. Fuse answers from the measured starts only.",
+      "introTeam":       "Tap a question, or type your own about the team or one athlete.",
+      "introFree":       "Tap a question to see what Fuse found. Free accounts get 2 answers a week.",
+      "placeholder":     "Ask about your start",
+      "placeholderTeam": "Ask about the team",
+      "send":            "Ask",
+      "opened":          "OPENED",
+      "locked":          "TAP TO OPEN",
+      "leftOne":         "1 answer left this week. New ones {day}.",
+      "leftMany":        "{n} answers left this week. New ones {day}.",
+      "proPitch":        "Pro opens every answer, the full read-out and your own typed questions.",
+      "upgrade":         "See Pro",
+      "proOnly":         "Typed questions are part of Pro.",
+      "usedUp":          "This week's questions are used up. They reset {day}. The prepared questions still work.",
+      "preparedUsedUp":  "No answers left this week. New ones {day}.",
+      "off":             "Typed questions are not available right now. The prepared questions still work.",
+      "failed":          "That did not go through. Try again in a moment."
+    },
+    "preview": {
+      "label": "Admin preview",
+      "own":   "My team",
+      "note":  "Admin preview: what a coach of this team sees. Athlete codes are shown in place of names."
+    },
+    "gender": { "male": "Men", "female": "Women" },
+    "stroke": { "freestyle": "Free", "backstroke": "Back", "breaststroke": "Breast", "butterfly": "Fly" },
+    "rate": {
+      "ask":      "Was this useful?",
+      "useful":   "Useful",
+      "notRight": "Not right",
+      "thanks":   "Thanks, noted.",
+      "failed":   "Could not save that. Try again?"
+    }
   }
 }

@@ -943,11 +943,14 @@ const DemoBanner = ({ onUpgrade }) => {
 // ── FreeWindowAnnouncement (v04.04) ────────────────────────────────
 // One-time pop-up announcing the 30-day Free window. PA_FREEWINDOW decides
 // when to show it (window on, viewer without full history, flag not set).
-const FreeWindowAnnouncement = ({ onUpgrade }) => {
+// v04.05 — `blocked` is the app shell's independent veto (subscription not
+// loaded yet, Pro, admin, coach): both checks must agree the viewer is a
+// Free athlete. A blocked pop-up is not marked as seen.
+const FreeWindowAnnouncement = ({ onUpgrade, blocked = false }) => {
   const t = (window.useT || (() => (k) => k))();
   const FW = window.PA_FREEWINDOW;
   const a = (FW && FW.useAnnouncement) ? FW.useAnnouncement() : { show: false, dismiss: () => {} };
-  if (!a.show) return null;
+  if (blocked || !a.show) return null;
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 1450,
                   background: 'color-mix(in oklch, var(--ink) 55%, transparent)',

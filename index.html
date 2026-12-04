@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet"/>
 
   <!-- Design tokens (Ink & Signal) -->
-  <link rel="stylesheet" href="styles/tokens.css?v=v04.04"/>
+  <link rel="stylesheet" href="styles/tokens.css?v=v04.09"/>
 
   <!-- Supabase JS v2 — v03.25 pinned to 2.45.4 (was @2 = latest).
        Pinning locks in the version with navigator.locks-backed
@@ -42,51 +42,51 @@
        ════════════════════════════════════════════════════════════ -->
 
   <!-- Prototype libraries (load order matters) -->
-  <!-- ?v=v04.04 cache-buster — bump on every version so edits always refetch. v01.57: Sample dataset full-coverage audit. Per Eric's flag (100 BR + 200 IM rendering with empty stroke charts), audited every column the prototype reads against every sample trial. Found 3 categories of gaps: (1) RACES — 5 of 8 trials had no stroke rates AND no stroke counts; the 200 IM had rates but no strokes. Fixed by adding rates at every 5m (denseRates helper interpolates from sparse waypoints) + stroke counts per lap to all 8 race trials. (2) STARTS — kick_rate and abs_time_deepest_dive were missing on all 5 starts; both feed Underwater tab rows that rendered as "—". (3) TURNS — 10 columns missing on all 5 turns: adaption_time_s, avg_vel_5_0_pre, avg_vel_10_5_pre, avg_vel_15_10_pre, hand_contact_time_s, push_off_time_s, rotation_time_s, stroke_rate_pre_turn, stroke_rate_post_turn, time_5in_15out_s. All filled with realistic varsity-HS values. Preview mode now renders fully populated charts + detail panels on every sample trial regardless of which one the user clicks. -->
-  <script>window.PROTO_VERSION = 'v04.04';</script>
-  <script src="src/lib/supabase.js?v=v04.04"></script>
+  <!-- ?v=v04.09 cache-buster — bump on every version so edits always refetch. v01.57: Sample dataset full-coverage audit. Per Eric's flag (100 BR + 200 IM rendering with empty stroke charts), audited every column the prototype reads against every sample trial. Found 3 categories of gaps: (1) RACES — 5 of 8 trials had no stroke rates AND no stroke counts; the 200 IM had rates but no strokes. Fixed by adding rates at every 5m (denseRates helper interpolates from sparse waypoints) + stroke counts per lap to all 8 race trials. (2) STARTS — kick_rate and abs_time_deepest_dive were missing on all 5 starts; both feed Underwater tab rows that rendered as "—". (3) TURNS — 10 columns missing on all 5 turns: adaption_time_s, avg_vel_5_0_pre, avg_vel_10_5_pre, avg_vel_15_10_pre, hand_contact_time_s, push_off_time_s, rotation_time_s, stroke_rate_pre_turn, stroke_rate_post_turn, time_5in_15out_s. All filled with realistic varsity-HS values. Preview mode now renders fully populated charts + detail panels on every sample trial regardless of which one the user clicks. -->
+  <script>window.PROTO_VERSION = 'v04.09';</script>
+  <script src="src/lib/supabase.js?v=v04.09"></script>
   <!-- i18n — loads en.json + es.json via fetch on boot, exposes
        window.PA_I18N. Loaded early so any later module can call t()
        safely (with key fallback while the dicts arrive). The
        inline window.PROTO_VERSION above must run BEFORE this
        script so loadDicts() uses the real version in the
        cache-buster query string. -->
-  <script src="src/lib/i18n.js?v=v04.04"></script>
-  <script src="src/lib/analytics.js?v=v04.04"></script>
-  <script src="src/lib/story-templates.js?v=v04.04"></script>
-  <script src="src/lib/story-engine.js?v=v04.04"></script>
-  <script src="src/lib/data.js?v=v04.04"></script>
-  <script src="src/lib/requests.js?v=v04.04"></script>
-  <script src="src/lib/useRequests.js?v=v04.04"></script>
+  <script src="src/lib/i18n.js?v=v04.09"></script>
+  <script src="src/lib/analytics.js?v=v04.09"></script>
+  <script src="src/lib/story-templates.js?v=v04.09"></script>
+  <script src="src/lib/story-engine.js?v=v04.09"></script>
+  <script src="src/lib/data.js?v=v04.09"></script>
+  <script src="src/lib/requests.js?v=v04.09"></script>
+  <script src="src/lib/useRequests.js?v=v04.09"></script>
   <!-- Analysis data layer (Races/Starts/Turns reads + compare math) -->
-  <script src="src/lib/kpis.js?v=v04.04"></script>
-  <script src="src/lib/race-compare.js?v=v04.04"></script>
-  <script src="src/lib/starts-kpis.js?v=v04.04"></script>
-  <script src="src/lib/starts-compare.js?v=v04.04"></script>
-  <script src="src/lib/turns-kpis.js?v=v04.04"></script>
-  <script src="src/lib/turns-compare.js?v=v04.04"></script>
+  <script src="src/lib/kpis.js?v=v04.09"></script>
+  <script src="src/lib/race-compare.js?v=v04.09"></script>
+  <script src="src/lib/starts-kpis.js?v=v04.09"></script>
+  <script src="src/lib/starts-compare.js?v=v04.09"></script>
+  <script src="src/lib/turns-kpis.js?v=v04.09"></script>
+  <script src="src/lib/turns-compare.js?v=v04.09"></script>
   <!-- Trial custom names (v03.72 — rename race/start/turn trials) -->
-  <script src="src/lib/trials.js?v=v04.04"></script>
+  <script src="src/lib/trials.js?v=v04.09"></script>
   <!-- Video Sessions data layer (v03.25, Phase 1 — read-only) -->
-  <script src="src/lib/sessions.js?v=v04.04"></script>
+  <script src="src/lib/sessions.js?v=v04.09"></script>
   <!-- Super-admin data helpers — is_admin RPC + v_all_teams + athletes loader -->
-  <script src="src/lib/admin.js?v=v04.04"></script>
+  <script src="src/lib/admin.js?v=v04.09"></script>
   <!-- Team onboarding helpers — lookup / create / join, used by
        TeamOnboardingModal in Batch 1c (v01.27). -->
-  <script src="src/lib/teams.js?v=v04.04"></script>
+  <script src="src/lib/teams.js?v=v04.09"></script>
 
   <!-- Athlete groups (Batch 7c, v01.41) — DB-backed via
        athlete_groups + athlete_group_members. Replaces the
        prototype's localStorage groups. Includes a one-time
        silent migration helper that runs from web-races on
        team load. -->
-  <script src="src/lib/groups.js?v=v04.04"></script>
+  <script src="src/lib/groups.js?v=v04.09"></script>
 
   <!-- Competition opt-in (Batch 8b, v01.45) — wraps the
        competition_opt_ins + competition_entries write path
        used by WebBoard's OptInPanel. Pro gate enforced
        client-side (live's pattern). -->
-  <script src="src/lib/competition.js?v=v04.04"></script>
+  <script src="src/lib/competition.js?v=v04.09"></script>
 
   <!-- Preview Pro mode (v01.50) — global state + sample dataset
        for the "preview Pro features" experience. preview.js
@@ -95,68 +95,80 @@
        fictional varsity-HS-level athlete dataset used as the
        sample. Loaded before web-races/starts/turns so they can
        swap their real trials in render. -->
-  <script src="src/lib/preview.js?v=v04.04"></script>
-  <script src="src/lib/demo.js?v=v04.04"></script>
-  <script src="src/lib/freewindow.js?v=v04.04"></script>
-  <script src="src/lib/sample-data.js?v=v04.04"></script>
+  <script src="src/lib/preview.js?v=v04.09"></script>
+  <script src="src/lib/demo.js?v=v04.09"></script>
+  <script src="src/lib/freewindow.js?v=v04.09"></script>
+  <script src="src/lib/sample-data.js?v=v04.09"></script>
 
   <!-- Pulse AI (v01.61) — minimal port from live v02.29. State +
        Supabase calls live in pulse.js; FAB + drawer components
        in pulse-ai.jsx. Admin-gated by ai_coach_access table. -->
-  <script src="src/lib/pulse.js?v=v04.04"></script>
+  <script src="src/lib/pulse.js?v=v04.09"></script>
+
+  <!-- Fuse (v04.06) — interpretation read-outs, soft launch. Calls the
+       fuse-readout edge function with the user's own login; gated by the
+       fuse_access table. Card component in fuse.jsx. -->
+  <script src="src/lib/fuse.js?v=v04.09"></script>
 
   <!-- Shared React atoms (Icon, PeakMark, BigNumber, Delta, sparks) -->
-  <script type="text/babel" data-presets="react" src="src/components/shared.jsx?v=v04.04"></script>
+  <script type="text/babel" data-presets="react" src="src/components/shared.jsx?v=v04.09"></script>
 
   <!-- Auth screens (SignInCard, SignUpCard, VerifySentCard,
        ForgotCard, ResetCard, ConsentModal, AuthScreen router).
        Must load BEFORE the App definition below so window.AuthScreen
        is on window when AuthGate first renders. Batch 1b shipped
        across v01.10 (foundation) → v01.13 (consent modal). -->
-  <script type="text/babel" data-presets="react" src="src/components/auth.jsx?v=v04.04"></script>
+  <script type="text/babel" data-presets="react" src="src/components/auth.jsx?v=v04.09"></script>
 
   <!-- Web shell (Sidebar, Topbar, PageShell) -->
-  <script type="text/babel" data-presets="react" src="src/components/web-shell.jsx?v=v04.04"></script>
+  <script type="text/babel" data-presets="react" src="src/components/web-shell.jsx?v=v04.09"></script>
 
   <!-- Admin "view as athlete" banner — must load BEFORE the App
        definition below so window.AdminBar is on window when the
        AuthGate renders. -->
-  <script type="text/babel" data-presets="react" src="src/components/admin-bar.jsx?v=v04.04"></script>
+  <script type="text/babel" data-presets="react" src="src/components/admin-bar.jsx?v=v04.09"></script>
 
   <!-- Request-Analysis modals (Buy + Upload) — must load BEFORE
        web-deck.jsx so BuyAnalysisModal / UploadModal are on window. -->
-  <script type="text/babel" data-presets="react" src="src/components/request-modals.jsx?v=v04.04"></script>
+  <script type="text/babel" data-presets="react" src="src/components/request-modals.jsx?v=v04.09"></script>
 
   <!-- Team onboarding modal (Join existing / Create new). Must load
        BEFORE web-deck.jsx so window.TeamOnboardingModal is ready
        when CoachDeck's "no team yet" state renders. v01.27 (Batch 1c). -->
-  <script type="text/babel" data-presets="react" src="src/components/team-onboarding.jsx?v=v04.04"></script>
+  <script type="text/babel" data-presets="react" src="src/components/team-onboarding.jsx?v=v04.09"></script>
 
   <!-- Account modal (tabbed Subscription / Profile / Preferences /
        Notifications). Rendered as a sibling of PageShell from the
        App component below, opened by the Sidebar user-card click.
        Must load BEFORE the App definition. v01.27 (Batch 2 — money path). -->
-  <script type="text/babel" data-presets="react" src="src/components/account-modal.jsx?v=v04.04"></script>
+  <script type="text/babel" data-presets="react" src="src/components/account-modal.jsx?v=v04.09"></script>
 
   <!-- Analysis shell (FilterBar, SelectionSlots, DetailPane, etc.)
        — must load BEFORE web-races.jsx so atoms are on window. -->
-  <script type="text/babel" data-presets="react" src="src/components/analysis-shell.jsx?v=v04.04"></script>
+  <script type="text/babel" data-presets="react" src="src/components/analysis-shell.jsx?v=v04.09"></script>
+
+  <!-- Fuse Deck overview — must load BEFORE web-deck.jsx so
+       window.FuseDeckOverview is ready. -->
+  <script type="text/babel" data-presets="react" src="src/components/fuse.jsx?v=v04.09"></script>
+  <!-- Fuse chat (v04.09): the drawer and its round button. For accounts on the
+       Fuse access list it takes the place of the Pulse button. -->
+  <script type="text/babel" data-presets="react" src="src/components/fuse-chat.jsx?v=v04.09"></script>
 
   <!-- Pages -->
-  <script type="text/babel" data-presets="react" src="src/components/web-deck.jsx?v=v04.04"></script>
-  <script type="text/babel" data-presets="react" src="src/components/web-races.jsx?v=v04.04"></script>
-  <script type="text/babel" data-presets="react" src="src/components/web-starts.jsx?v=v04.04"></script>
-  <script type="text/babel" data-presets="react" src="src/components/web-turns.jsx?v=v04.04"></script>
-  <script type="text/babel" data-presets="react" src="src/components/web-sessions.jsx?v=v04.04"></script>
-  <script type="text/babel" data-presets="react" src="src/components/web-board.jsx?v=v04.04"></script>
+  <script type="text/babel" data-presets="react" src="src/components/web-deck.jsx?v=v04.09"></script>
+  <script type="text/babel" data-presets="react" src="src/components/web-races.jsx?v=v04.09"></script>
+  <script type="text/babel" data-presets="react" src="src/components/web-starts.jsx?v=v04.09"></script>
+  <script type="text/babel" data-presets="react" src="src/components/web-turns.jsx?v=v04.09"></script>
+  <script type="text/babel" data-presets="react" src="src/components/web-sessions.jsx?v=v04.09"></script>
+  <script type="text/babel" data-presets="react" src="src/components/web-board.jsx?v=v04.09"></script>
   <!-- Admin queue page (Race Requests) — Batch 5 (v01.27). Loads
        window.WebAdmin used by App routing when isRaceAdmin or
        isSuperAdmin and active === 'admin'. -->
-  <script type="text/babel" data-presets="react" src="src/components/web-admin.jsx?v=v04.04"></script>
+  <script type="text/babel" data-presets="react" src="src/components/web-admin.jsx?v=v04.09"></script>
 
   <!-- Pulse AI components (v01.61) — FAB + Drawer. Loads
        window.PulseFab, mounted once by App in AuthGate. -->
-  <script type="text/babel" data-presets="react" src="src/components/pulse-ai.jsx?v=v04.04"></script>
+  <script type="text/babel" data-presets="react" src="src/components/pulse-ai.jsx?v=v04.09"></script>
 
   <style>
     /* ── Boot + auth gate styles ── */
@@ -289,7 +301,7 @@
   <script type="text/babel" data-presets="react">
     const { useState, useEffect } = React;
 
-    const PROTO_VERSION = 'v04.04';
+    const PROTO_VERSION = 'v04.09';
     // v01.27 — SignInCard moved to src/components/auth.jsx. AuthGate
     // below routes through window.AuthScreen (the mode router that
     // owns Login / SignUp / Forgot / Reset state). The pre-React
@@ -402,6 +414,13 @@
         window.addEventListener('pa:open-sessions-clip', h);
         return () => window.removeEventListener('pa:open-sessions-clip', h);
       }, []);
+      // v04.09 — a start tapped in the Fuse session pop-up on the Deck: go to the
+      // Starts tab; WebStarts opens the start left in window.__paFusePick.
+      useEffect(() => {
+        const h = () => setActive('starts');
+        window.addEventListener('pa:fuse-open-start', h);
+        return () => window.removeEventListener('pa:fuse-open-start', h);
+      }, []);
       // v04.01 — the sidebar "Request analysis" button (RequestAnalysisInline,
       // web-shell) dispatches pa:open-modal {modal:'upload'}, but only
       // AthleteDeck listens for 'upload' and the Deck is mounted on the deck
@@ -438,6 +457,12 @@
       // so this read is safe to fire eagerly.
       const [subscription, setSubscription] = useState(null);
       const [accountTab, setAccountTab] = useState(null); // null = closed; 'subscription' / 'profile' / etc = open
+      // v04.09 — "See Pro" / "Unlock with Pro" on the Fuse card and in the Fuse chat.
+      useEffect(() => {
+        const h = () => setAccountTab('subscription');
+        window.addEventListener('pa:fuse-upgrade', h);
+        return () => window.removeEventListener('pa:fuse-upgrade', h);
+      }, []);
       // v01.27 — pending-request count, drives the sidebar Races
       // nav-item badge. Athlete-only (coaches don't have an
       // athlete_uuid → countPending returns 0 cleanly via the
@@ -762,9 +787,13 @@
             user-card click in Sidebar opens it to 'subscription'.
             Future surfaces can open directly to a different tab by
             setting accountTab to that ID. */}
-        {/* v04.04 — one-time announcement of the 30-day Free window (user_flags). */}
+        {/* v04.04 — one-time announcement of the 30-day Free window (user_flags).
+            v04.05 — never for Pro, admins or coaches (second check next to the
+            server's full-history answer inside PA_FREEWINDOW). */}
         {window.FreeWindowAnnouncement && (
-          <window.FreeWindowAnnouncement onUpgrade={() => setAccountTab('subscription')}/>
+          <window.FreeWindowAnnouncement
+            blocked={!subscription || isProForFeatures || !role || role === 'coach' || demoOn}
+            onUpgrade={() => setAccountTab('subscription')}/>
         )}
         {accountTab && window.AccountModal && (
           <window.AccountModal
@@ -812,13 +841,21 @@
         {/* v01.61 — Pulse AI FAB. Admin-gated by ai_coach_access
             table (soft launch). Floating bottom-right, mounted
             once at App level so it persists across page navigation. */}
-        {window.PulseFab && (
-          <window.PulseFab
-            authUserId={session.user?.id}
-            role={role}
-            athleteName={profile?.first_name || profile?.coach_name || null}
-          />
-        )}
+        {/* v04.09 — accounts on the Fuse access list get the Fuse chat in the
+            same place; everyone else keeps the Pulse button as before. */}
+        {(() => {
+          const pulse = window.PulseFab ? (
+            <window.PulseFab
+              authUserId={session.user?.id}
+              role={role}
+              athleteName={profile?.first_name || profile?.coach_name || null}
+            />
+          ) : null;
+          return window.FuseFab
+            ? <window.FuseFab authUserId={session.user?.id} role={role}
+                              viewingUuid={adminAthleteUuid || null} fallback={pulse}/>
+            : pulse;
+        })()}
         </>
       );
     };

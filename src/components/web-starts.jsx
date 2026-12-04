@@ -264,7 +264,21 @@ const WebStarts = ({ session, authUserId, lang, adminAthleteUuid, isPro: realIsP
       if (error) setError(error.message || 'Query failed');
       setTrials(data || []);
       // Pre-select most recent as slotA so the page isn't empty on load
-      if (data && data.length && !slotAKey) {
+      // v04.08 — a start tapped in the Fuse session pop-up on the Deck opens here. The pick is
+      // used once, only when fresh, and only if it is one of this athlete's loaded starts.
+      const pick = window.__paFusePick;
+      window.__paFusePick = null;
+      let picked = null;
+      if (pick && data && data.length && !previewOn && Date.now() - pick.at < 15000) {
+        const day = (x) => String(x.source_date || '').slice(0, 10);
+        const style = (x) => String(x.style || '').toLowerCase();
+        picked = data.find(x => x.record_uuid && x.record_uuid === pick.id)
+          || data.find(x => day(x) === pick.date && style(x) === pick.stroke
+            && Math.abs(parseFloat(x.split_15m_s) - pick.time) < 0.006) || null;
+      }
+      if (picked) {
+        setSlotAKey(window.PA_STARTS.trialKey(picked));
+      } else if (data && data.length && !slotAKey) {
         setSlotAKey(window.PA_STARTS.trialKey(data[0]));
       }
       setLoading(false);
@@ -550,6 +564,15 @@ const WebStarts = ({ session, authUserId, lang, adminAthleteUuid, isPro: realIsP
               trials={effectiveTrials}
               isPro={isPro}
               onUpgrade={onUpgrade}
+              /* v04.08 — Fuse session pop-up. Not in Pro-preview mode (sample data is not the athlete's). */
+              fuse={previewOn ? null : {
+                viewing: adminAthleteUuid || null,
+                onPick: (tr) => {
+                  const k = window.PA_STARTS.trialKey(tr);
+                  if (k === slotBKey) { setSlotBKey(null); setSlotBKind(null); }
+                  setSlotAKey(k);
+                },
+              }}
             />
           )}
         </div>
@@ -572,7 +595,7 @@ const WebStarts = ({ session, authUserId, lang, adminAthleteUuid, isPro: realIsP
 // phase's metrics — including ones intentionally omitted from the rail
 // (e.g. Push Time lives in the Block tab). In compare mode each row
 // stacks primary / compare / Δ in the same idiom Stroke Mechanics uses.
-const StartDetail = ({ primary, compare, diff, story, phases, items, phase, onChangePhase, trials, isPro, onUpgrade }) => (
+const StartDetail = ({ primary, compare, diff, story, phases, items, phase, onChangePhase, trials, isPro, onUpgrade, fuse }) => (
   <React.Fragment>
     {/* v03.72 — inline rename control for this start trial.
         v03.86 — "Ask the team" (Pro) sits opposite it. */}
@@ -604,6 +627,12 @@ const StartDetail = ({ primary, compare, diff, story, phases, items, phase, onCh
         sub={story.sub}
         right={story.rightChip}
       />
+    )}
+
+    {/* v04.08 — Fuse: one line that opens the session this start belongs to, start by start.
+        Renders nothing without Fuse access or when the engine has no read-out for that session. */}
+    {fuse && primary && window.FuseSessionLine && (
+      <window.FuseSessionLine trial={primary} trials={trials} viewingUuid={fuse.viewing} onPick={fuse.onPick}/>
     )}
 
     {/* Phase timeline — drives PhaseDetail below. */}
